@@ -1,0 +1,582 @@
+{
+  "metadata": {
+    "title": "India, US & Middle East Executive Finance Compensation & Cost-of-Vacancy Benchmarks 2026",
+    "version": "2026.1",
+    "publisher": "TechF Solutions (Part of Kashyavi Group)",
+    "website": "https://techf.co.in/",
+    "author": "Madhur Moudgil, Founder & Managing Director",
+    "contact_email": "madhur@techf.co.in",
+    "license": "MIT",
+    "source_pages": [
+      "https://techf.co.in/cfo-compensation-calculator",
+      "https://techf.co.in/cost-of-vacancy-calculator",
+      "https://techf.co.in/notice-period-calculator",
+      "https://techf.co.in/fixed-term-employment-gratuity-calculator-india",
+      "https://techf.co.in/us-finance-compensation-guide",
+      "https://techf.co.in/middle-east-finance-recruitment-uae-saudi",
+      "https://techf.co.in/uae-dubai-cfo-finance-recruitment",
+      "https://techf.co.in/saudi-arabia-ksa-cfo-finance-recruitment",
+      "https://techf.co.in/about"
+    ]
+  },
+  "formulas": {
+    "cost_of_vacancy": {
+      "source_url": "https://techf.co.in/cost-of-vacancy-calculator",
+      "currency": "INR",
+      "working_days_per_year": 260,
+      "daily_cov_formula": "(annual_fixed_ctc / 260) * role_impact_multiplier",
+      "total_vacancy_loss_formula": "daily_cov * days_vacant",
+      "bad_hire_risk_exposure_formula": "(1.5 * annual_fixed_ctc) + (annual_fixed_ctc * notice_dropout_risk_pct)",
+      "slider_limits": {
+        "ctc_min_inr": 2000000,
+        "ctc_max_inr": 30000000,
+        "days_vacant_min": 15,
+        "days_vacant_max": 180,
+        "impact_multiplier_min": 1.2,
+        "impact_multiplier_max": 4.0
+      },
+      "role_impact_multipliers": {
+        "cfo": 3.0,
+        "head_of_tax_and_treasury": 2.8,
+        "vp_engineering": 2.5,
+        "financial_controller": 2.2,
+        "dgm_gm_finance": 2.0,
+        "operational_benchmark": 1.8
+      },
+      "notice_dropout_risk_pct": {
+        "30_days_low": 0.15,
+        "60_days_medium": 0.28,
+        "90_days_high": 0.42
+      },
+      "published_static_benchmarks_inr": [
+        {
+          "role": "Chief Financial Officer (CFO)",
+          "benchmark_annual_ctc_inr": 15000000,
+          "impact_multiplier": 3.0,
+          "daily_cov_inr": 173077,
+          "loss_60_days_inr": 10384615,
+          "loss_90_days_inr": 15576923,
+          "base_bad_hire_cost_1_5x_inr": 22500000
+        },
+        {
+          "role": "VP Engineering",
+          "benchmark_annual_ctc_inr": 9000000,
+          "impact_multiplier": 2.5,
+          "daily_cov_inr": 86538,
+          "loss_60_days_inr": 5192308,
+          "loss_90_days_inr": 7788462,
+          "base_bad_hire_cost_1_5x_inr": 13500000
+        },
+        {
+          "role": "Head of Tax & Treasury",
+          "benchmark_annual_ctc_inr": 7500000,
+          "impact_multiplier": 2.8,
+          "daily_cov_inr": 80769,
+          "loss_60_days_inr": 4846154,
+          "loss_90_days_inr": 7269231,
+          "base_bad_hire_cost_1_5x_inr": 11250000
+        },
+        {
+          "role": "Financial Controller",
+          "benchmark_annual_ctc_inr": 6000000,
+          "impact_multiplier": 2.2,
+          "daily_cov_inr": 50769,
+          "loss_60_days_inr": 3046154,
+          "loss_90_days_inr": 4569231,
+          "base_bad_hire_cost_1_5x_inr": 9000000
+        },
+        {
+          "role": "DGM / GM Finance",
+          "benchmark_annual_ctc_inr": 4000000,
+          "impact_multiplier": 2.0,
+          "daily_cov_inr": 30769,
+          "loss_60_days_inr": 1846154,
+          "loss_90_days_inr": 2769231,
+          "base_bad_hire_cost_1_5x_inr": 6000000
+        }
+      ]
+    },
+    "notice_period_buyout_roi": {
+      "source_url": "https://techf.co.in/notice-period-calculator",
+      "currency": "INR",
+      "interim_management_strain_factor": 0.35,
+      "basic_salary_baseline_ratio_of_gross": 0.45,
+      "auto_calibrate_monthly_impact_multiplier": 2.2,
+      "total_cov_delay_formula": "((monthly_impact / 30) * notice_days) + (((annual_ctc / 12) * 0.35 / 30) * notice_days)",
+      "buyout_cost_low_basic_formula": "((annual_ctc / 12) * 0.45 / 30) * buyout_days",
+      "buyout_cost_high_gross_formula": "((annual_ctc / 12) / 30) * buyout_days",
+      "cov_saved_formula": "((monthly_impact / 30) + ((annual_ctc / 12) * 0.35 / 30)) * buyout_days",
+      "net_savings_formula": "max(0, cov_saved - buyout_cost_mid)",
+      "roi_multiplier_formula": "cov_saved / buyout_cost_mid",
+      "payback_days_formula": "ceil(buyout_cost_mid / (monthly_impact / 30))",
+      "typical_roi_bands": {
+        "30_day_buyout_roi": "3.2x - 4.8x",
+        "60_day_full_release_roi": "4.5x - 7.2x"
+      }
+    },
+    "fte_gratuity_india": {
+      "source_url": "https://techf.co.in/fixed-term-employment-gratuity-calculator-india",
+      "statutory_authority": "Section 53, Code on Social Security, 2020 (India)",
+      "formula_display": "FTE Gratuity = (15 * Wages * Years) / 26",
+      "formula_expression": "(15 * last_drawn_monthly_basic_wages * (completed_months / 12)) / 26",
+      "statutory_divisor_days": 26,
+      "statutory_multiplier_days_per_year": 15,
+      "minimum_eligibility_months": 12,
+      "legacy_1972_act_cliff_years": 5,
+      "wage_code_50_percent_basic_floor": {
+        "rule": "Basic Pay + DA must comprise >= 50% of gross CTC",
+        "minimum_basic_ratio_of_ctc": 0.50,
+        "gratuity_base_increase_vs_legacy_pct": 42.9
+      },
+      "statutory_tax_exemption_ceiling_inr": 2000000,
+      "statutory_tax_exemption_section": "Section 10(10), Income Tax Act",
+      "published_payout_table_inr": [
+        { "monthly_basic_inr": 25000, "1_year": 14423, "1_5_years": 21635, "2_years": 28846, "3_years": 43269 },
+        { "monthly_basic_inr": 45000, "1_year": 25962, "1_5_years": 38942, "2_years": 51923, "3_years": 77885 },
+        { "monthly_basic_inr": 75000, "1_year": 43269, "1_5_years": 64904, "2_years": 86538, "3_years": 129808 },
+        { "monthly_basic_inr": 120000, "1_year": 69231, "1_5_years": 103846, "2_years": 138462, "3_years": 207692 },
+        { "monthly_basic_inr": 180000, "1_year": 103846, "1_5_years": 155769, "2_years": 207692, "3_years": 311538 }
+      ]
+    }
+  },
+  "india_inr_compensation": {
+    "source_url": "https://techf.co.in/cfo-compensation-calculator",
+    "currency": "INR",
+    "unit": "Lakhs INR per annum (Fixed Gross Base CTC)",
+    "calculation_formula": "adjusted_ctc_lakhs = base_stage_ctc_lakhs * location_multiplier * experience_multiplier",
+    "location_multipliers": {
+      "mumbai": { "label": "Mumbai (Financial Capital Hub)", "factor": 1.15 },
+      "bengaluru": { "label": "Bengaluru (Tech/VC Hub)", "factor": 1.12 },
+      "delhi_ncr": { "label": "Delhi-NCR (Corporate HQ Hub)", "factor": 1.08 },
+      "hyderabad": { "label": "Hyderabad (GCC Finance Hub)", "factor": 0.96 },
+      "pune": { "label": "Pune (Auto/Tech Hub)", "factor": 0.95 },
+      "ahmedabad": { "label": "Ahmedabad (EPC/Manufacturing Hub)", "factor": 0.92 }
+    },
+    "experience_multipliers": {
+      "mid": { "label": "12-15 Years (High Potential)", "factor": 0.90 },
+      "senior": { "label": "16-20 Years (Senior Leader)", "factor": 1.00 },
+      "veteran": { "label": "21+ Years (Board Veteran)", "factor": 1.15 }
+    },
+    "roles": {
+      "cfo": {
+        "title": "Chief Financial Officer (CFO)",
+        "notice_days": "90 Days",
+        "counter_offer_risk_pct": 44,
+        "stages": {
+          "vc_startup": {
+            "label": "VC-Backed Tech / AI Startup (Series A-B)",
+            "min_lakh": 75,
+            "max_lakh": 120,
+            "bonus_band": "20% - 30%",
+            "equity_or_ltip": "0.80% - 2.00% ESOP Pool",
+            "vesting": "4-year linear vesting with 1-year cliff & secondary sale liquidity rights."
+          },
+          "unicorn": {
+            "label": "High-Growth Series B/C Unicorn (Pre-IPO / Late Stage)",
+            "min_lakh": 110,
+            "max_lakh": 220,
+            "bonus_band": "25% - 40%",
+            "equity_or_ltip": "0.50% - 1.20% ESOP Pool",
+            "vesting": "4-year linear vesting with 1-year cliff + pre-IPO acceleration covenants."
+          },
+          "mid_market": {
+            "label": "Mid-Market Manufacturing / EPC / Infra (₹100Cr-₹1000Cr)",
+            "min_lakh": 70,
+            "max_lakh": 130,
+            "bonus_band": "20% - 35%",
+            "equity_or_ltip": "LTIP / Phantom Stock Pool (₹20L - ₹45L)",
+            "vesting": "3-year rolling performance cash incentive tied to audited EBITDA targets."
+          },
+          "conglomerate": {
+            "label": "Large Diversified Conglomerate / Listed Enterprise",
+            "min_lakh": 130,
+            "max_lakh": 280,
+            "bonus_band": "30% - 50%",
+            "equity_or_ltip": "Group LTIP / Listed Stock Grants (₹35L - ₹80L)",
+            "vesting": "3-to-5 year executive wealth creation scheme & dividend retention incentives."
+          }
+        }
+      },
+      "controller": {
+        "title": "Financial Controller",
+        "notice_days": "60-90 Days",
+        "counter_offer_risk_pct": 32,
+        "stages": {
+          "vc_startup": {
+            "label": "VC-Backed Tech / AI Startup (Series A-B)",
+            "min_lakh": 40,
+            "max_lakh": 65,
+            "bonus_band": "15% - 25%",
+            "equity_or_ltip": "0.20% - 0.50% ESOP Pool",
+            "vesting": "4-year standard vesting schedule."
+          },
+          "unicorn": {
+            "label": "High-Growth Series B/C Unicorn (Pre-IPO / Late Stage)",
+            "min_lakh": 55,
+            "max_lakh": 95,
+            "bonus_band": "20% - 30%",
+            "equity_or_ltip": "0.15% - 0.35% ESOP Pool",
+            "vesting": "4-year vesting schedule with liquidity rights."
+          },
+          "mid_market": {
+            "label": "Mid-Market Manufacturing / EPC / Infra (₹100Cr-₹1000Cr)",
+            "min_lakh": 42,
+            "max_lakh": 70,
+            "bonus_band": "15% - 25%",
+            "equity_or_ltip": "Annual Performance Bonus Pool (₹8L - ₹16L)",
+            "vesting": "Annual cash distribution upon clean statutory audit completion."
+          },
+          "conglomerate": {
+            "label": "Large Diversified Conglomerate / Listed Enterprise",
+            "min_lakh": 60,
+            "max_lakh": 110,
+            "bonus_band": "20% - 35%",
+            "equity_or_ltip": "LTIP Cash Pool (₹12L - ₹28L)",
+            "vesting": "3-year rolling executive retention incentive."
+          }
+        }
+      },
+      "dgm_gm": {
+        "title": "DGM / GM Finance",
+        "notice_days": "60 Days",
+        "counter_offer_risk_pct": 28,
+        "stages": {
+          "vc_startup": {
+            "label": "VC-Backed Tech / AI Startup (Series A-B)",
+            "min_lakh": 28,
+            "max_lakh": 42,
+            "bonus_band": "15% - 20%",
+            "equity_or_ltip": "0.10% - 0.25% ESOP Pool",
+            "vesting": "4-year vesting schedule."
+          },
+          "unicorn": {
+            "label": "High-Growth Series B/C Unicorn (Pre-IPO / Late Stage)",
+            "min_lakh": 38,
+            "max_lakh": 58,
+            "bonus_band": "15% - 25%",
+            "equity_or_ltip": "0.08% - 0.20% ESOP Pool",
+            "vesting": "4-year vesting schedule."
+          },
+          "mid_market": {
+            "label": "Mid-Market Manufacturing / EPC / Infra (₹100Cr-₹1000Cr)",
+            "min_lakh": 30,
+            "max_lakh": 48,
+            "bonus_band": "12% - 22%",
+            "equity_or_ltip": "Annual Variable Incentive (₹4L - ₹10L)",
+            "vesting": "Annual performance bonus paid upon statutory audit closure."
+          },
+          "conglomerate": {
+            "label": "Large Diversified Conglomerate / Listed Enterprise",
+            "min_lakh": 40,
+            "max_lakh": 70,
+            "bonus_band": "18% - 28%",
+            "equity_or_ltip": "Corporate LTIP Incentive (₹7L - ₹18L)",
+            "vesting": "3-year rolling retention bonus."
+          }
+        }
+      },
+      "mna_lead": {
+        "title": "M&A / Corporate Development Lead",
+        "notice_days": "60-90 Days",
+        "counter_offer_risk_pct": 38,
+        "stages": {
+          "vc_startup": {
+            "label": "VC-Backed Tech / AI Startup (Series A-B)",
+            "min_lakh": 50,
+            "max_lakh": 85,
+            "bonus_band": "20% - 35%",
+            "equity_or_ltip": "0.30% - 0.80% ESOP Pool",
+            "vesting": "4-year vesting with transaction bonus riders."
+          },
+          "unicorn": {
+            "label": "High-Growth Series B/C Unicorn (Pre-IPO / Late Stage)",
+            "min_lakh": 75,
+            "max_lakh": 135,
+            "bonus_band": "25% - 45%",
+            "equity_or_ltip": "0.25% - 0.60% ESOP Pool",
+            "vesting": "4-year vesting with accelerated transaction liquidity."
+          },
+          "mid_market": {
+            "label": "Mid-Market Manufacturing / EPC / Infra (₹100Cr-₹1000Cr)",
+            "min_lakh": 48,
+            "max_lakh": 80,
+            "bonus_band": "20% - 35%",
+            "equity_or_ltip": "Deal Success Bonus Pool (₹10L - ₹25L)",
+            "vesting": "Transaction milestone cash payout on deal close + 180-day retention."
+          },
+          "conglomerate": {
+            "label": "Large Diversified Conglomerate / Listed Enterprise",
+            "min_lakh": 80,
+            "max_lakh": 150,
+            "bonus_band": "25% - 50%",
+            "equity_or_ltip": "Executive Deal Incentive Pool (₹20L - ₹50L)",
+            "vesting": "Structured transaction fee share & long-term value creation payout."
+          }
+        }
+      },
+      "tax_treasury": {
+        "title": "Head of Taxation & Treasury",
+        "notice_days": "60-90 Days",
+        "counter_offer_risk_pct": 30,
+        "stages": {
+          "vc_startup": {
+            "label": "VC-Backed Tech / AI Startup (Series A-B)",
+            "min_lakh": 38,
+            "max_lakh": 60,
+            "bonus_band": "15% - 25%",
+            "equity_or_ltip": "0.15% - 0.30% ESOP Pool",
+            "vesting": "4-year vesting schedule."
+          },
+          "unicorn": {
+            "label": "High-Growth Series B/C Unicorn (Pre-IPO / Late Stage)",
+            "min_lakh": 50,
+            "max_lakh": 85,
+            "bonus_band": "18% - 30%",
+            "equity_or_ltip": "0.10% - 0.25% ESOP Pool",
+            "vesting": "4-year vesting schedule."
+          },
+          "mid_market": {
+            "label": "Mid-Market Manufacturing / EPC / Infra (₹100Cr-₹1000Cr)",
+            "min_lakh": 42,
+            "max_lakh": 72,
+            "bonus_band": "15% - 25%",
+            "equity_or_ltip": "Annual Treasury Savings Bonus (₹6L - ₹15L)",
+            "vesting": "Annual payout linked to audited treasury yield benchmarks."
+          },
+          "conglomerate": {
+            "label": "Large Diversified Conglomerate / Listed Enterprise",
+            "min_lakh": 65,
+            "max_lakh": 115,
+            "bonus_band": "20% - 35%",
+            "equity_or_ltip": "Corporate LTIP Pool (₹15L - ₹30L)",
+            "vesting": "3-year rolling executive incentive."
+          }
+        }
+      }
+    }
+  },
+  "us_usd_compensation_and_india_pod": {
+    "source_url": "https://techf.co.in/us-finance-compensation-guide",
+    "currency": "USD",
+    "onshore_employer_burden_pct": "22% - 26%",
+    "tier1_coastal_premium_over_tier2_remote_pct": "12% - 22%",
+    "executive_roles": [
+      {
+        "role": "Public SEC CFO ($250M-$2B Rev)",
+        "tier1_coastal_base_usd": { "min": 425000, "max": 575000, "plus": true },
+        "tier2_remote_base_usd": { "min": 360000, "max": 485000 },
+        "target_annual_bonus": "50% - 75%",
+        "equity_lti_carry": "$450K - $1.2M+ annual RSU / PSU"
+      },
+      {
+        "role": "Pre-IPO S-1 CFO (Series C-D / Late Stage)",
+        "tier1_coastal_base_usd": { "min": 350000, "max": 475000 },
+        "tier2_remote_base_usd": { "min": 300000, "max": 410000 },
+        "target_annual_bonus": "40% - 60%",
+        "equity_lti_carry": "0.75% - 1.50% ISO/NSO/RSU"
+      },
+      {
+        "role": "PE Portfolio LBO CFO ($75M-$400M EV)",
+        "tier1_coastal_base_usd": { "min": 310000, "max": 425000 },
+        "tier2_remote_base_usd": { "min": 275000, "max": 375000 },
+        "target_annual_bonus": "35% - 50%",
+        "equity_lti_carry": "0.50% - 1.25% MIP / exit carry"
+      },
+      {
+        "role": "Corporate Controller / VP Accounting",
+        "tier1_coastal_base_usd": { "min": 245000, "max": 325000 },
+        "tier2_remote_base_usd": { "min": 205000, "max": 275000 },
+        "target_annual_bonus": "20% - 35%",
+        "equity_lti_carry": "0.10% - 0.30% or $75K-$150K LTI"
+      },
+      {
+        "role": "Technical Accounting Director (ASC 606/842)",
+        "tier1_coastal_base_usd": { "min": 215000, "max": 275000 },
+        "tier2_remote_base_usd": { "min": 185000, "max": 235000 },
+        "target_annual_bonus": "15% - 25%",
+        "equity_lti_carry": "$40K - $95K annual equity"
+      },
+      {
+        "role": "Director of SOX 404(b) & Internal Controls",
+        "tier1_coastal_base_usd": { "min": 205000, "max": 265000 },
+        "tier2_remote_base_usd": { "min": 175000, "max": 225000 },
+        "target_annual_bonus": "15% - 25%",
+        "equity_lti_carry": "$35K - $80K annual equity"
+      },
+      {
+        "role": "VP Corporate Tax (ASC 740 / Int'l / M&A)",
+        "tier1_coastal_base_usd": { "min": 265000, "max": 360000 },
+        "tier2_remote_base_usd": { "min": 225000, "max": 305000 },
+        "target_annual_bonus": "25% - 40%",
+        "equity_lti_carry": "$65K - $160K annual equity"
+      },
+      {
+        "role": "VP FP&A / Strategic Finance",
+        "tier1_coastal_base_usd": { "min": 240000, "max": 320000 },
+        "tier2_remote_base_usd": { "min": 200000, "max": 270000 },
+        "target_annual_bonus": "20% - 35%",
+        "equity_lti_carry": "0.15% - 0.35% or $60K-$130K LTI"
+      }
+    ],
+    "india_us_gaap_pod_arbitrage_3_seat_tco": {
+      "notes": "Includes gross annual INR CTC converted to USD alongside EPF, Section 53 1-year FTE gratuity provisioning, health insurance, and standard monthly EOR administration.",
+      "seats": [
+        {
+          "seat": "1x Senior US GAAP Manager / CPA (Close & ASC 606/842)",
+          "onshore_us_fully_loaded_usd": { "min": 205000, "max": 255000 },
+          "india_pod_direct_or_eor_usd": { "min": 55000, "max": 78000 },
+          "annual_net_sga_savings_usd": { "min": 150000, "max": 177000 }
+        },
+        {
+          "seat": "1x Senior US Tax / Sec 482 / Form 5471 Specialist (EA/CPA)",
+          "onshore_us_fully_loaded_usd": { "min": 195000, "max": 245000 },
+          "india_pod_direct_or_eor_usd": { "min": 48000, "max": 68000 },
+          "annual_net_sga_savings_usd": { "min": 147000, "max": 177000 }
+        },
+        {
+          "seat": "1x SOX 404 Testing & FP&A / Workiva Senior Analyst",
+          "onshore_us_fully_loaded_usd": { "min": 155000, "max": 195000 },
+          "india_pod_direct_or_eor_usd": { "min": 32000, "max": 48000 },
+          "annual_net_sga_savings_usd": { "min": 123000, "max": 147000 }
+        }
+      ],
+      "total_3_person_pod": {
+        "onshore_us_fully_loaded_usd": { "min": 555000, "max": 695000 },
+        "india_pod_direct_or_eor_usd": { "min": 135000, "max": 194000 },
+        "annual_net_sga_savings_usd": { "min": 420000, "max": 501000 },
+        "savings_percentage_band": "68% - 72%"
+      }
+    }
+  },
+  "middle_east_gcc_compensation": {
+    "source_urls": [
+      "https://techf.co.in/middle-east-finance-recruitment-uae-saudi",
+      "https://techf.co.in/uae-dubai-cfo-finance-recruitment",
+      "https://techf.co.in/saudi-arabia-ksa-cfo-finance-recruitment"
+    ],
+    "notes": "Annual guaranteed tax-free cash packages. Excludes statutory End-of-Service Gratuity (EOSB) / DIFC DEWS, schooling/housing packages where separated, and LTIPs.",
+    "regional_cross_market_matrix": [
+      {
+        "role": "Group CFO / Regional RHQ CFO",
+        "uae_aed": { "min": 960000, "max": 1850000, "plus": true },
+        "ksa_sar": { "min": 1080000, "max": 2200000, "plus": true },
+        "wider_gcc_usd_equiv": { "min": 250000, "max": 520000, "plus": true }
+      },
+      {
+        "role": "Divisional / Regulated CFO (DIFC / ADGM / CBB / QFC)",
+        "uae_aed": { "min": 780000, "max": 1350000 },
+        "ksa_sar": { "min": 840000, "max": 1450000 },
+        "wider_gcc_usd_equiv": { "min": 200000, "max": 360000 }
+      },
+      {
+        "role": "Head of Corporate Tax & Transfer Pricing",
+        "uae_aed": { "min": 600000, "max": 1050000 },
+        "ksa_sar": { "min": 660000, "max": 1200000 },
+        "wider_gcc_usd_equiv": { "min": 160000, "max": 290000 }
+      },
+      {
+        "role": "Group Treasurer & Islamic Finance Director",
+        "uae_aed": { "min": 660000, "max": 1200000 },
+        "ksa_sar": { "min": 720000, "max": 1380000 },
+        "wider_gcc_usd_equiv": { "min": 175000, "max": 330000 }
+      },
+      {
+        "role": "Group Financial Controller / VP Finance",
+        "uae_aed": { "min": 480000, "max": 840000 },
+        "ksa_sar": { "min": 540000, "max": 920000 },
+        "wider_gcc_usd_equiv": { "min": 130000, "max": 230000 }
+      },
+      {
+        "role": "EPC / Giga-Project Commercial Finance Head",
+        "uae_aed": { "min": 520000, "max": 880000 },
+        "ksa_sar": { "min": 600000, "max": 1050000 },
+        "wider_gcc_usd_equiv": { "min": 145000, "max": 255000 }
+      }
+    ],
+    "uae_dubai_cfo_finance_recruitment": {
+      "source_url": "https://techf.co.in/uae-dubai-cfo-finance-recruitment",
+      "currency": "AED",
+      "roles": [
+        {
+          "role": "Group CFO (Conglomerate / PE-Backed)",
+          "annual_aed": { "min": 960000, "max": 1850000, "plus": true },
+          "usd_equivalent": { "min": 261000, "max": 504000, "plus": true },
+          "typical_bonus_lti": "25% - 40% + LTI"
+        },
+        {
+          "role": "DIFC (DFSA) / ADGM (FSRA) Regulated CFO",
+          "annual_aed": { "min": 720000, "max": 1300000 },
+          "usd_equivalent": { "min": 196000, "max": 354000 },
+          "typical_bonus_lti": "20% - 35%"
+        },
+        {
+          "role": "Head of UAE Corporate Tax & Transfer Pricing",
+          "annual_aed": { "min": 600000, "max": 1050000 },
+          "usd_equivalent": { "min": 163000, "max": 286000 },
+          "typical_bonus_lti": "15% - 30%"
+        },
+        {
+          "role": "Family Office / Holding Group Controller",
+          "annual_aed": { "min": 540000, "max": 920000 },
+          "usd_equivalent": { "min": 147000, "max": 250000 },
+          "typical_bonus_lti": "15% - 25%"
+        },
+        {
+          "role": "VP Finance / Financial Controller (Mainland / DMCC)",
+          "annual_aed": { "min": 480000, "max": 840000 },
+          "usd_equivalent": { "min": 131000, "max": 229000 },
+          "typical_bonus_lti": "15% - 25%"
+        },
+        {
+          "role": "UAE VAT & Indirect Tax Manager / Director",
+          "annual_aed": { "min": 390000, "max": 660000 },
+          "usd_equivalent": { "min": 106000, "max": 180000 },
+          "typical_bonus_lti": "15% - 20%"
+        }
+      ]
+    },
+    "saudi_arabia_ksa_cfo_finance_recruitment": {
+      "source_url": "https://techf.co.in/saudi-arabia-ksa-cfo-finance-recruitment",
+      "currency": "SAR",
+      "fx_peg_sar_per_usd": 3.75,
+      "roles": [
+        {
+          "role": "MISA RHQ CFO / Group CFO (Riyadh)",
+          "annual_sar": { "min": 1080000, "max": 2200000, "plus": true },
+          "usd_equivalent": { "min": 288000, "max": 587000, "plus": true },
+          "bonus_lti_structure": "25% - 40% + LTIP"
+        },
+        {
+          "role": "Tadawul / Nomu Pre-IPO CFO",
+          "annual_sar": { "min": 960000, "max": 1800000, "plus": true },
+          "usd_equivalent": { "min": 256000, "max": 480000, "plus": true },
+          "bonus_lti_structure": "25% - 35% + IPO Equity"
+        },
+        {
+          "role": "Head of KSA Tax, Zakat & ZATCA TP",
+          "annual_sar": { "min": 660000, "max": 1200000 },
+          "usd_equivalent": { "min": 176000, "max": 320000 },
+          "bonus_lti_structure": "15% - 30%"
+        },
+        {
+          "role": "Vision 2030 EPC Commercial Finance Head",
+          "annual_sar": { "min": 600000, "max": 1050000 },
+          "usd_equivalent": { "min": 160000, "max": 280000 },
+          "bonus_lti_structure": "20% - 30%"
+        },
+        {
+          "role": "SAMA-Regulated FinTech / Finance CFO",
+          "annual_sar": { "min": 720000, "max": 1320000 },
+          "usd_equivalent": { "min": 192000, "max": 352000 },
+          "bonus_lti_structure": "20% - 30%"
+        },
+        {
+          "role": "Group Financial Controller (KSA Holding)",
+          "annual_sar": { "min": 540000, "max": 920000 },
+          "usd_equivalent": { "min": 144000, "max": 245000 },
+          "bonus_lti_structure": "15% - 25%"
+        }
+      ]
+    }
+  }
+}
